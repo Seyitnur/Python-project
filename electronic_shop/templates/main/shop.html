@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Categories</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="Sublime project">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include "main/includes/css_files.html" %}
+<link rel="stylesheet" type="text/css" href="{% static 'main/plugins/OwlCarousel2-2.2.1/owl.carousel.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'main/plugins/OwlCarousel2-2.2.1/owl.theme.default.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'main/plugins/OwlCarousel2-2.2.1/animate.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'main/styles/categories.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'main/styles/categories_responsive.css' %}">
+</head>
+<body>
+
+<div class="super_container">
+
+	{% include "main/includes/header.html" %}
+
+	<!-- Menu -->
+
+	<div class="menu menu_mm trans_300">
+		<div class="menu_container menu_mm">
+			<div class="page_menu_content">
+							
+				<div class="page_menu_search menu_mm">
+					<form action="#">
+						<input type="search" required="required" class="page_menu_search_input menu_mm" placeholder="Search for products...">
+					</form>
+				</div>
+				<ul class="page_menu_nav menu_mm">
+					<li class="page_menu_item has-children menu_mm">
+						<a href="/">Home<i class="fa fa-angle-down"></i></a>
+						<ul class="page_menu_selection menu_mm">
+							<li class="page_menu_item menu_mm"><a href="categories.html">Categories<i class="fa fa-angle-down"></i></a></li>
+							<li class="page_menu_item menu_mm"><a href="/product/">Product<i class="fa fa-angle-down"></i></a></li>
+							<li class="page_menu_item menu_mm"><a href="/cart/">Cart<i class="fa fa-angle-down"></i></a></li>
+							<li class="page_menu_item menu_mm"><a href="/checkout/">Checkout<i class="fa fa-angle-down"></i></a></li>
+							<li class="page_menu_item menu_mm"><a href="/contact/">Contact<i class="fa fa-angle-down"></i></a></li>
+						</ul>
+					</li>
+					<li class="page_menu_item has-children menu_mm">
+						<a href="categories.html">Categories<i class="fa fa-angle-down"></i></a>
+						<ul class="page_menu_selection menu_mm">
+							<li class="page_menu_item menu_mm"><a href="categories.html">Category<i class="fa fa-angle-down"></i></a></li>
+							<li class="page_menu_item menu_mm"><a href="categories.html">Category<i class="fa fa-angle-down"></i></a></li>
+							<li class="page_menu_item menu_mm"><a href="categories.html">Category<i class="fa fa-angle-down"></i></a></li>
+							<li class="page_menu_item menu_mm"><a href="categories.html">Category<i class="fa fa-angle-down"></i></a></li>
+						</ul>
+					</li>
+					<li class="page_menu_item menu_mm"><a href="/">Accessories<i class="fa fa-angle-down"></i></a></li>
+					<li class="page_menu_item menu_mm"><a href="#">Offers<i class="fa fa-angle-down"></i></a></li>
+					<li class="page_menu_item menu_mm"><a href="/contact/">Contact<i class="fa fa-angle-down"></i></a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="menu_close"><i class="fa fa-times" aria-hidden="true"></i></div>
+
+		<div class="menu_social">
+			<ul>
+				<li><a href="#"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
+				<li><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+				<li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+				<li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+			</ul>
+		</div>
+	</div>
+
+	<!-- Products -->
+
+	<div class="products">
+		<div class="container">
+			<div class="row mt-5">
+				<div class="col">
+					
+					<!-- Product Sorting -->
+					<div class="sorting_bar d-flex flex-md-row flex-column align-items-md-center justify-content-md-start">
+						<div class="results">Showing <span>12</span> results</div>
+						<div class="sorting_container ml-md-auto">
+							<div class="sorting">
+								<form action="/shop/{{i}}/">
+									<select style="height: 35px; border: solid 1px lightgray; border-radius: 3px;"
+											name="sub_sort"
+											onchange="this.form.submit()">
+										<option value="All" {% if sub_parametr == None %} selected="selected" {% endif %}>All</option>
+										{% for i in subcategory %}
+											<option value="{{i.name}}" {% if i.name == sub_parametr %} selected="selected" {% endif %}>{{i.name}}</option>
+										{% endfor %}
+									</select>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col">
+					
+					<div class="product_grid">
+
+						{% for i in product %}
+						<!-- Product -->
+						<div class="product">
+							<div class="product_image"><img src="{{i.image.url}}" alt=""></div>
+							<div class="product_content">
+								<div class="product_title"><a href="/product/{{i.id}}/">{{i.name}}</a></div>
+								<div class="product_price">{{i.new_price}} TMT</div>
+							</div>
+						</div>
+						{% endfor %}
+
+					</div>
+					{% if product.has_other_pages %}
+						<div class="product_pagination">
+							<ul>
+								{% if product.has_previous %}
+									<li class="active"><a href="?page={{product.previous_page_number}}"> << </a></li>
+								{% endif %}
+								{% for i in product.paginator.page_range %}
+									<li><a href="?page={{i}}">{{i}}.</a></li>
+								{% endfor %}
+								{% if product.has_next %}
+									<li class="active"><a href="?page={{product.next_page_number}}"> >> </a></li>
+								{% endif %}
+							</ul>
+						</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Icon Boxes -->
+
+	<div class="icon_boxes">
+		<div class="container">
+			<div class="row icon_box_row">
+				
+				<!-- Icon Box -->
+				<div class="col-lg-4 icon_box_col">
+					<div class="icon_box">
+						<div class="icon_box_image"><img src="{% static 'main/images/icon_1svg' %}" alt=""></div>
+						<div class="icon_box_title">Free Shipping Worldwide</div>
+						<div class="icon_box_text">
+							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam a ultricies metus. Sed nec molestie.</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Icon Box -->
+				<div class="col-lg-4 icon_box_col">
+					<div class="icon_box">
+						<div class="icon_box_image"><img src="{% static 'main/images/icon_2svg' %}" alt=""></div>
+						<div class="icon_box_title">Free Returns</div>
+						<div class="icon_box_text">
+							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam a ultricies metus. Sed nec molestie.</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Icon Box -->
+				<div class="col-lg-4 icon_box_col">
+					<div class="icon_box">
+						<div class="icon_box_image"><img src="{% static 'main/images/icon_3svg' %}" alt=""></div>
+						<div class="icon_box_title">24h Fast Support</div>
+						<div class="icon_box_text">
+							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam a ultricies metus. Sed nec molestie.</p>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!-- Newsletter -->
+
+	<div class="newsletter">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<div class="newsletter_border"></div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-8 offset-lg-2">
+					<div class="newsletter_content text-center">
+						<div class="newsletter_title">Subscribe to our newsletter</div>
+						<div class="newsletter_text"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam a ultricies metus. Sed nec molestie eros</p></div>
+						<div class="newsletter_form_container">
+							<form action="#" id="newsletter_form" class="newsletter_form">
+								<input type="email" class="newsletter_input" required="required">
+								<button class="newsletter_button trans_200"><span>Subscribe</span></button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{% include "main/includes/footer.html" %}
+
+{% include "main/includes/js_files.html" %}
+<script src="{% static 'main/plugins/OwlCarousel2-2.2.1/owl.carousel.js' %}"></script>
+<script src="{% static 'main/plugins/Isotope/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'main/js/categories.js' %}"></script>
+</body>
+</html>

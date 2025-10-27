@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DASHMIN - Bootstrap Admin Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    {% include "admin_panel/includes/css_files.html" %}
+
+</head>
+
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">
+
+        {% include "admin_panel/includes/aside.html" %}
+
+        <!-- Content Start -->
+        <div class="content">
+
+            {% include "admin_panel/includes/navbar.html" %}
+
+            <!-- Table Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-12">
+                        <div class="bg-light rounded h-100 p-4">
+                            <h6 class="mb-4">Order List</h6>
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Customer Name</th>
+                                        <th scope="col">Customer Phone</th>
+                                        <th scope="col">Customer Address</th>
+                                        <th scope="col">Payment Type</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in order %}
+                                    <tr>
+                                        <td>{{i.customer_name}}</td>
+                                        <td>{{i.customer_phone}}</td>
+                                        <td>{{i.customer_address}}</td>
+                                        <td>{{i.payment_type}}</td>
+                                        <td>{{i.status}}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Table End -->
+
+            {% include "admin_panel/includes/footer.html" %}
+
+        </div>
+        <!-- Content End -->
+
+
+        <!-- Back to Top -->
+        <a href="" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    {% include "admin_panel/includes/js_files.html" %}
+    
+</body>
+
+</html>
